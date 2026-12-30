@@ -140,6 +140,20 @@ MultiPointTouchArea {
         }
     }
 
+    onCanceled: {
+        cancelPress();
+        held = false;
+        swipedOut = false;
+    }
+
+    onEnabledChanged: {
+        if (!enabled) {
+            cancelPress();
+            held = false;
+            swipedOut = false;
+        }
+    }
+
     onReleased: {
         // Don't evaluate if the release point is above the start point
         // or further away from its start than the height of the whole keyboard.

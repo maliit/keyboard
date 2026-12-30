@@ -354,4 +354,13 @@ Item {
                 keyMouseArea.cancelPress();
         }
     }
+
+    Connections {
+        target: keyMouseArea
+        function onPressedChanged() {
+            if (!keyMouseArea.pressed && magnifier.currentlyAssignedKey == key) {
+                magnifier.shown = false;
+            }
+        }
+    }
 }
